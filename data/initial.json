@@ -250,9 +250,9 @@
     },
     {
       "id": "teknosudan-ugv-software-systems",
-      "title": "TeknoSudan — UGV Software Lead",
+      "title": "TeknoSudan UGV",
       "status": "TEKNOFEST 2026 · Software Team Lead",
-      "summary": "As TeknoSudan's Software Team Lead for the TEKNOFEST 2026 UGV competition, I led the software design and implementation work: ROS 2 architecture, an 11-stage mission state machine, Gazebo course simulation, YOLOv8 perception, and Jetson–STM32 communication.",
+      "summary": "I led TeknoSudan's software team for the TEKNOFEST 2026 UGV competition. I designed the ROS 2 architecture and 11-stage mission logic, built the Gazebo course simulation, trained the YOLOv8 detector, and designed Jetson–STM32 communication.",
       "tags": [
         "ROS 2",
         "Systems Design",
@@ -262,7 +262,7 @@
       "image": "/static/tekno/evidence/ugv-cad-concept.webp",
       "image_alt": "Perspective CAD render of the proposed tracked TeknoSudan UGV from the final page of the team report",
       "system_showcase": true,
-      "contribution": "Software Team Lead · ROS 2 architecture, mission logic and simulation",
+      "contribution": "ROS 2 architecture, mission logic and simulation",
       "problem": "For TEKNOFEST 2026, our TeknoSudan team needed UGV software that could handle 11 competition stages, interpret sensor inputs and keep safety decisions ahead of motion.",
       "research": "I translated the competition requirements into software responsibilities and ROS 2 interfaces for perception, localization, mission states, Nav2 goals, telemetry and embedded control.",
       "design": "I led the software team in designing and implementing the ROS 2 system architecture and finite state machine, organizing perception, navigation, mission, safety, bridge, telemetry and message packages.",
