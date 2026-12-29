@@ -3,9 +3,9 @@
     "name": "Awab Yasin",
     "role": "R&D Engineering Intern",
     "organization": "Okan OPİNA",
-    "headline": "Bridging the gap between hardware and software.",
-    "intro": "Autonomous vehicles, ADAS and robotics. I connect real hardware with ROS 2, AI-assisted computer vision, C++ and Python.",
-    "about": "Based in Istanbul, Turkey, I work across hardware, software and AI for autonomous systems. As an R&D Engineering Intern at Okan OPİNA, I connect sensors, ROS 2, computer vision, C++ and Python with physical platforms. I use AI assistant tools to accelerate research, prototyping and debugging, then verify engineering decisions against simulations, tests and the real hardware.",
+    "headline": "I design and test software for robots and autonomous vehicles.",
+    "intro": "I helped assemble a safety robot, developed mapping and navigation simulations, and led the software team for TeknoSudan’s UGV.",
+    "about": "I’m an R&D Engineering Intern at Okan OPİNA in Istanbul, working on autonomous vehicles and ADAS. I use ROS 2, computer vision, C++ and Python to connect sensing and software with physical systems. AI assistant tools help me research, prototype and debug faster; I verify their suggestions against documentation, simulation results and hardware tests.",
     "email": "awab.yasin.eng@gmail.com",
     "location": "Istanbul, Turkey",
     "linkedin": "https://www.linkedin.com/in/awabyasin/",
@@ -14,9 +14,9 @@
     "hero_video": "",
     "titles": [
       "Innovation",
-      "Designer",
-      "Developer",
-      "Development"
+      "Design",
+      "Development",
+      "Demonstration"
     ],
     "formspree_id": "xpprbarq",
     "emailjs_service_id": "primary_service",
@@ -74,7 +74,7 @@
       "id": "autonomous-industrial-safety-robot",
       "title": "Autonomous Mapping & Safety Robot",
       "status": "Graduation project · 2026",
-      "summary": "A four-wheel robot built to map indoor spaces and test vision-based safety alerts.",
+      "summary": "I helped assemble the four-wheel prototype, developed mapping and navigation simulations, and built a camera-to-Telegram fire-alert workflow.",
       "tags": [
         "Robotics",
         "ROS 2",
@@ -89,9 +89,9 @@
       "design": "The sloped bumper defines the front. Four individually driven mecanum wheels surround a lower power bay. The Arduino Mega and motor shield sit on the structural deck; a clear raised shelf carries the Raspberry Pi 4; the final roof carries LiDAR.",
       "architecture": "The Pi 4 runs ROS 2 and higher-level perception. The Arduino Mega and motor shield handle motor control. A four-cell 2S2P battery system includes protection, charging, voltage sensing and regulated power branches.",
       "simulation": "The 3D reconstruction demonstrates paired mecanum wheel-command modes. Paths are ideal kinematic illustrations, not measured trajectories.",
-      "results": "Explore the photo-guided 3D reconstruction and compare each visible assembly layer with the actual robot. Dimensions and hidden fixings that cannot be established from the available photos are marked as estimates.",
+      "results": "Evidence on this page includes assembly photos, mapping and Nav2 simulation recordings, controlled hazard-detection tests, and a fire-to-Telegram alert demonstration.",
       "reflection": "The digital reconstruction reveals where source CAD revisions and final assembly photographs disagree. Physical measurements and camera calibration are the next step toward a true as-built digital twin.",
-      "card_line": "I helped build the physical robot and developed mapping simulations and an AI camera-to-alert workflow.",
+      "card_line": "I helped assemble the robot, simulated mapping and navigation, and connected AI vision detections to Telegram alerts.",
       "hero_caption": "Built prototype · front view",
       "project_poster": {
         "image": "/static/graduation/evidence/project-poster.webp",
@@ -173,21 +173,21 @@
           "credit": "Original wheel photograph and open-prototype test recording"
         },
         {
-          "label": "MAPPING",
+          "label": "MAPPING SIMULATION",
           "title": "Watch the map take shape",
-          "caption": "LiDAR returns build an occupancy map during the recorded development session.",
+          "caption": "In simulation, LiDAR returns build an occupancy map during the recorded development session.",
           "video": "/static/graduation/evidence/mapping-session-4x.mp4",
           "poster": "/static/graduation/evidence/map-foxglove.webp",
-          "alt": "Accelerated original screen recording of an indoor map forming from LiDAR returns",
-          "credit": "Original mapping session · first 01:10 · 4× playback"
+          "alt": "Accelerated screen recording of an indoor map forming from simulated LiDAR returns",
+          "credit": "Original mapping simulation recording · first 01:10 · 4× playback"
         },
         {
-          "label": "NAV2",
+          "label": "NAV2 SIMULATION",
           "title": "Then follow a navigation goal",
-          "caption": "A planned route and navigation goal in the mapped workspace.",
+          "caption": "In simulation, Nav2 follows a navigation goal in the mapped workspace.",
           "video": "/static/graduation/evidence/nav2-session-4x.mp4",
-          "alt": "Original Foxglove recording showing Nav2 executing a navigation goal on the map",
-          "credit": "Original Nav2 development recording · first 01:27 · 4× playback"
+          "alt": "Foxglove recording of simulated Nav2 following a navigation goal on the map",
+          "credit": "Original Nav2 simulation recording · first 01:27 · 4× playback"
         },
         {
           "label": "MODEL DEVELOPMENT",
@@ -257,7 +257,7 @@
       "id": "teknosudan-ugv-software-systems",
       "title": "TeknoSudan UGV",
       "status": "TEKNOFEST 2026 · Software Team Lead",
-      "summary": "As TeknoSudan software team lead, I designed the ROS 2 system architecture and 11-stage mission logic, built the Gazebo course simulation, trained the YOLOv8 AI vision model, and designed Jetson–STM32 communication.",
+      "summary": "I led TeknoSudan’s UGV software team, designing and implementing the ROS 2 architecture and 11-stage mission logic. I also built the Gazebo course model and trained the YOLOv8 sign detector.",
       "tags": [
         "ROS 2",
         "Systems Design",
@@ -270,18 +270,18 @@
       "contribution": "ROS 2 architecture, mission logic and simulation",
       "problem": "For TEKNOFEST 2026, our TeknoSudan team needed UGV software that could handle 11 competition stages, interpret sensor inputs and keep safety decisions ahead of motion.",
       "research": "I translated the competition requirements into software responsibilities and ROS 2 interfaces for perception, localization, mission states, Nav2 goals, telemetry and embedded control.",
-      "design": "I led the software team in designing and implementing the ROS 2 system architecture and finite state machine, organizing perception, navigation, mission, safety, bridge, telemetry and message packages.",
+      "design": "I led the software team in designing and implementing the ROS 2 architecture and 11-stage mission logic, with interfaces for perception, navigation, safety, telemetry and embedded control.",
       "architecture": "A confirmed numbered sign flags its matching mission stage, from 1 to 11. The finite-state machine selects that stage's planned route and maneuver, while safety supervision and command arbitration retain priority. I also designed UART communication between the NVIDIA Jetson Orin Nano and STM32 for motion control and sensor feedback.",
-      "simulation": "I built a custom Gazebo model of the competition course to simulate the UGV missions. The stage-sign example on this page shows how a recognized stage ID would select a mission state and planned movement; it is an interactive explanation, not recorded vehicle telemetry.",
-      "results": "The project records a 5,080-image YOLOv8 dataset and approximately 94% mAP@50 as reported in my LinkedIn project description, alongside the Gazebo course and ROS 2 interfaces. The available workspace snapshot does not verify a complete autonomous field run, so this page does not claim one.",
-      "reflection": "The next step is to verify the integrated stack with repeatable Gazebo and hardware tests, including logged stage transitions and safety behavior.",
+      "simulation": "I built a Gazebo model of the competition course. The stage-sign study illustrates how a confirmed sign ID selects a mission state and planned route.",
+      "results": "The Gazebo course, training curves and controlled vision tests are documented here. The stage-sign interaction illustrates the mission logic; integration and field validation remain next steps.",
+      "reflection": "Next, I would test end-to-end stage transitions and safety overrides in repeatable Gazebo runs and on the vehicle.",
       "gallery": [
         {
           "image": "/static/tekno/decision-lab.gif",
           "caption": "Concept study for software decisions; an illustrative simulation, not a recorded UGV run."
         }
       ],
-      "card_line": "I led the UGV software system: ROS 2 architecture, mission states, Gazebo simulation and AI vision.",
+      "card_line": "I led UGV software design and implementation: ROS 2 mission logic, Gazebo simulation and AI vision.",
       "hero_caption": "Tracked UGV concept · team design report, final page",
       "story": [
         {
@@ -327,7 +327,7 @@
         {
           "label": "PERCEPTION DATA",
           "title": "Make the signs detectable",
-          "caption": "I trained a YOLOv8 model using 5,080 images, 15 remapped classes and augmentation. My LinkedIn project description reports approximately 94% mAP@50; the team report also records the training curves.",
+          "caption": "I trained a YOLOv8 model using 5,080 images, 15 remapped classes and augmentation. The reported result was approximately 94% mAP@50; the team report also includes training curves.",
           "image": "/static/tekno/evidence/dataset-version.webp",
           "alt": "TeknoSudan Roboflow version showing 5,080 images, class remapping and augmentations",
           "credit": "Dataset version and training results · original report",
@@ -337,7 +337,7 @@
         {
           "label": "CONTROLLED VISION TEST",
           "title": "From stage sign to mission state",
-          "caption": "A correctly recognized numbered sign identifies one of the 11 mission stages. Its confirmed stage ID flags the finite-state machine, which selects that stage's planned route and maneuver while safety can still override movement. The report examples show stage 5 and stage 10 correctly labeled; the separate target frame shows target recognition. These are controlled tests, not a complete UGV run.",
+          "caption": "Controlled examples correctly label stage 5 and stage 10; a separate frame shows target detection. The interactive study illustrates how a confirmed stage ID would select a route and maneuver in the mission state machine, with safety able to override motion.",
           "alt": "Team report examples with signs 5 and 10 correctly detected as stages 5 and 10, alongside target detections",
           "credit": "TeknoSudan team report · controlled vision examples",
           "image": "/static/tekno/evidence/report-detections.webp",
