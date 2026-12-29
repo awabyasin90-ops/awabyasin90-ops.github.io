@@ -41,7 +41,6 @@ export function setupSubmissionFace(button){
  let winkTimer;
  const center=()=>{eyes.style.transform='translate(0px, 0px)'};
  button.onpointermove=event=>{
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const rect=button.getBoundingClientRect();
   const x=Math.max(-3,Math.min(3,(event.clientX-rect.left-rect.width/2)/8));
   const y=Math.max(-2,Math.min(2,(event.clientY-rect.top-rect.height/2)/8));

@@ -4,8 +4,8 @@
     "role": "R&D Engineering Intern",
     "organization": "Okan OPİNA",
     "headline": "Bridging the gap between hardware and software.",
-    "intro": "Autonomous vehicles, ADAS and robotics. Connecting physical systems with intelligent software through ROS 2, computer vision, C++ and Python.",
-    "about": "Based in Istanbul, Turkey, I work at the intersection of hardware and software. I’m currently an R&D Engineering Intern at Okan OPİNA, focused on autonomous vehicles, ADAS and robotics. I use ROS 2, computer vision, C++ and Python to connect sensing, software and physical systems.",
+    "intro": "Autonomous vehicles, ADAS and robotics. I connect real hardware with ROS 2, AI-assisted computer vision, C++ and Python.",
+    "about": "Based in Istanbul, Turkey, I work across hardware, software and AI for autonomous systems. As an R&D Engineering Intern at Okan OPİNA, I connect sensors, ROS 2, computer vision, C++ and Python with physical platforms. I use AI assistant tools to accelerate research, prototyping and debugging, then verify engineering decisions against simulations, tests and the real hardware.",
     "email": "awab.yasin.eng@gmail.com",
     "location": "Istanbul, Turkey",
     "linkedin": "https://www.linkedin.com/in/awabyasin/",
@@ -40,14 +40,18 @@
     {
       "id": "perception",
       "title": "Autonomous systems",
-      "description": "Understanding the world around a machine.",
+      "description": "AI perception and sensing for autonomous systems.",
       "items": [
         "Autonomous vehicles",
         "ADAS",
         "Computer vision",
         "LiDAR",
         "Sensor calibration",
-        "Troubleshooting"
+        "Troubleshooting",
+        "AI model development",
+        "ONNX",
+        "TensorRT",
+        "CUDA"
       ]
     },
     {
@@ -60,7 +64,8 @@
         "Embedded Linux",
         "Ubuntu",
         "Raspberry Pi",
-        "Technical documentation"
+        "Technical documentation",
+        "AI-assisted engineering"
       ]
     }
   ],
@@ -86,7 +91,7 @@
       "simulation": "The 3D reconstruction demonstrates paired mecanum wheel-command modes. Paths are ideal kinematic illustrations, not measured trajectories.",
       "results": "Explore the photo-guided 3D reconstruction and compare each visible assembly layer with the actual robot. Dimensions and hidden fixings that cannot be established from the available photos are marked as estimates.",
       "reflection": "The digital reconstruction reveals where source CAD revisions and final assembly photographs disagree. Physical measurements and camera calibration are the next step toward a true as-built digital twin.",
-      "card_line": "A real build, a mapped space, and a camera-to-alert workflow.",
+      "card_line": "I helped build the physical robot and developed mapping simulations and an AI camera-to-alert workflow.",
       "hero_caption": "Built prototype · front view",
       "project_poster": {
         "image": "/static/graduation/evidence/project-poster.webp",
@@ -252,7 +257,7 @@
       "id": "teknosudan-ugv-software-systems",
       "title": "TeknoSudan UGV",
       "status": "TEKNOFEST 2026 · Software Team Lead",
-      "summary": "I led TeknoSudan's software team for the TEKNOFEST 2026 UGV competition. I designed the ROS 2 architecture and 11-stage mission logic, built the Gazebo course simulation, trained the YOLOv8 detector, and designed Jetson–STM32 communication.",
+      "summary": "As TeknoSudan software team lead, I designed the ROS 2 system architecture and 11-stage mission logic, built the Gazebo course simulation, trained the YOLOv8 AI vision model, and designed Jetson–STM32 communication.",
       "tags": [
         "ROS 2",
         "Systems Design",
@@ -276,7 +281,7 @@
           "caption": "Concept study for software decisions; an illustrative simulation, not a recorded UGV run."
         }
       ],
-      "card_line": "I led the TEKNOFEST 2026 UGV software team: ROS 2, mission states, Gazebo and computer vision.",
+      "card_line": "I led the UGV software system: ROS 2 architecture, mission states, Gazebo simulation and AI vision.",
       "hero_caption": "Tracked UGV concept · team design report, final page",
       "story": [
         {

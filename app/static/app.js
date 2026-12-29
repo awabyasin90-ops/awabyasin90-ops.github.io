@@ -1,4 +1,4 @@
-import {setupContact} from './contact.js?v=6';
+import {setupContact} from './contact.js?v=7';
 import {transitionTheme} from './motion.js?v=6';
 import {handwriting} from './handwriting.js?v=7';
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
@@ -8,10 +8,12 @@ const localUrl=section=>`${base}/#${section}`;
 const projectUrl=id=>isStatic?`${base}/?project=${encodeURIComponent(id)}`:`/projects/${encodeURIComponent(id)}`;
 function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
 function link(text,href,className='text-link'){const a=el('a',className,text);a.href=href;return a}
-let site,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let site;
+// The portfolio uses the same presentation motion at phone and desktop sizes.
+document.body.classList.add('site-motion');
 let theme;try{theme=localStorage.getItem('portfolio-theme')}catch{}if(!theme)theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 function setTheme(){document.documentElement.dataset.theme=theme;$('.theme-toggle').setAttribute('aria-label',`Current theme: ${theme==='light'?'Light':'Dark'} mode. Switch to ${theme==='light'?'dark':'light'} mode`);$('.theme-label').textContent=`${theme==='light'?'Light':'Dark'} mode`;$('meta[name=theme-color]').content=theme==='light'?'#f7f7f5':'#1e1e1e'}setTheme();
-$('.theme-toggle').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('portfolio-theme',theme)}catch{}transitionTheme($('.theme-toggle'),setTheme)};
+$('.theme-toggle').onclick=()=>{theme=theme==='light'?'dark':'light';try{localStorage.setItem('portfolio-theme',theme)}catch{}transitionTheme($('.theme-toggle'),setTheme,false)};
 const sidebar=$('.sidebar'),mobile=el('button','mobile-menu');sidebar.id='site-sidebar';mobile.type='button';mobile.innerHTML='<span></span><span></span><span></span>';mobile.setAttribute('aria-controls','site-sidebar');document.body.append(mobile);
 function setMobileNavigation(open){sidebar.classList.toggle('open',open);document.body.classList.toggle('nav-open',open);sidebar.inert=matchMedia('(max-width:760px)').matches&&!open;mobile.setAttribute('aria-expanded',String(open));mobile.setAttribute('aria-label',open?'Close navigation':'Open navigation')}
 setMobileNavigation(false);mobile.onclick=()=>setMobileNavigation(!sidebar.classList.contains('open'));
@@ -24,9 +26,9 @@ $$('.sidebar nav a').forEach(a=>a.addEventListener('click',()=>{if(innerWidth<=7
 function observe(){
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{e.target.classList.toggle('is-visible',e.isIntersecting)}),{threshold:.07});$$('.reveal').forEach(n=>io.observe(n));
  const navObserver=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){$$('[data-section]').forEach(a=>{const active=a.dataset.section===e.target.id;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}},{rootMargin:'-20% 0px -55% 0px'});$$('main section[id]').forEach(n=>navObserver.observe(n));
- if(!reduced)document.body.classList.add('motion-ready');
+ document.body.classList.add('motion-ready');
 }
-if(matchMedia('(pointer:fine)').matches&&!reduced){document.addEventListener('pointermove',e=>{const halo=$('.cursor-halo');halo.style.left=e.clientX+'px';halo.style.top=e.clientY+'px';const card=e.target.closest('.spotlight');if(card){const r=card.getBoundingClientRect();card.style.setProperty('--x',e.clientX-r.left+'px');card.style.setProperty('--y',e.clientY-r.top+'px')}})}
+if(matchMedia('(pointer:fine)').matches){document.addEventListener('pointermove',e=>{const halo=$('.cursor-halo');halo.style.left=e.clientX+'px';halo.style.top=e.clientY+'px';const card=e.target.closest('.spotlight');if(card){const r=card.getBoundingClientRect();card.style.setProperty('--x',e.clientX-r.left+'px');card.style.setProperty('--y',e.clientY-r.top+'px')}})}
 function tags(items){const list=el('div','small-tags');for(const t of items||[])list.append(el('span','',t));return list}
 function renderProjects(filter='All'){
  const grid=$('#project-grid');grid.replaceChildren();const all=site.projects.filter(p=>p.visible!==false),projects=all.filter(p=>filter==='All'||p.tags?.includes(filter));$('.empty-project').hidden=all.length>0;
@@ -118,7 +120,7 @@ async function renderProject(id){
   for(const media of beat.additional_images||[]){const item=el('div','story-extra-media'),open=link('',asset(media.image),'story-image-link'),img=el('img');open.target='_blank';open.rel='noreferrer';open.setAttribute('aria-label',`Open full-size image: ${media.alt||media.caption}`);img.src=asset(media.image);img.alt=media.alt||media.caption;img.loading='lazy';open.append(img);item.append(open);if(!wideCaption)item.append(el('p','media-label',media.caption||''));figure.append(item)}
   if(wideCaption&&beat.additional_images?.length)figure.append(el('p','media-label media-label-wide',beat.additional_images.map(media=>media.caption).filter(Boolean).join(' · ')));
   if(beat.credit)figure.append(el('figcaption','',beat.credit+(beat.image?' · Open full size ↗':'')));
-  if(section.dataset.storyLabel==='mecanum-drive')section.append(copy,figure);else section.append(figure,copy);
+  section.append(copy,figure);
   article.append(section)
  }}
  function renderFabrication(fabrication){
@@ -129,7 +131,7 @@ async function renderProject(id){
  }
  const firstBreak=p.explorer?Math.max(4,story.findIndex(beat=>beat.label==='MECANUM DRIVE')):story.length;
  if(p.system_showcase){const section=el('section','case-section system-case');section.id='case-explorer';section.append(el('p','eyebrow','INTERACTIVE DESIGN STUDY'),el('h2','','From sensing to a safe command.'));const mount=el('div','tekno-showcase');section.append(mount);article.append(section);
-  if(!document.getElementById('tekno-showcase-style')){const css=el('link');css.id='tekno-showcase-style';css.rel='stylesheet';css.href=asset('/static/tekno/embedded.css?v=4');document.head.append(css)}
+  if(!document.getElementById('tekno-showcase-style')){const css=el('link');css.id='tekno-showcase-style';css.rel='stylesheet';css.href=asset('/static/tekno/embedded.css?v=5');document.head.append(css)}
   const {mountTeknoShowcase}=await import('./tekno/explorer.js?v=4');mountTeknoShowcase(mount);
  }
  if(p.fabrication){appendBeats(story.slice(0,1),0);renderFabrication(p.fabrication);appendBeats(story.slice(1,firstBreak),1)}else appendBeats(story.slice(0,firstBreak),0);
@@ -141,7 +143,17 @@ async function renderProject(id){
   const placement=source.querySelector('#placement'),motion=source.querySelector('#motion');if(!placement||!motion)throw Error('The robot showcase is incomplete.');mount.append(document.importNode(placement,true));
   appendBeats(story.slice(firstBreak,firstBreak+1),firstBreak);
   const motionSection=el('section','case-section graduation-case motion-case');motionSection.id='case-motion';motionSection.append(el('p','eyebrow',`${String(firstBreak+1).padStart(2,'0')} / MECANUM DRIVE · INTERACTIVE STUDY`),el('h2','','Move the whole robot in every direction.'),el('p','','Scroll through paired movements and watch the assembled robot, wheel commands and path change together. The sloped bumper points forward.'));const motionMount=el('div','graduation-explorer');motionMount.append(document.importNode(motion,true));motionSection.append(motionMount);article.append(motionSection);
-  await import('./graduation/robot-3d.js?v=4');await import('./graduation/explorer-ui.js?v=8');
+  try{
+   await import('./graduation/robot-3d.js?v=4');
+   await import('./graduation/explorer-ui.js?v=8');
+  }catch(error){
+   console.error('Interactive robot view unavailable:',error);
+   for(const viewport of article.querySelectorAll('#placement-viewport,#robot-viewport')){
+    viewport.classList.add('model-unavailable');
+    viewport.replaceChildren(el('p','','3D view unavailable on this device. The project photos and story remain below.'));
+   }
+   const status=article.querySelector('#robot-status');if(status)status.hidden=true;
+  }
  }
  if(p.enable_demo){const section=el('section','case-section');section.append(el('h2','','Try the motion'),el('p','','Illustrative differential-drive model. Ideal motion, no slip or collision physics; this is not measured project performance.'));const mount=el('div');section.append(mount);article.append(section);const {driveDemo}=await import('./experiments.js');driveDemo(mount)}
  appendBeats(story.slice(p.explorer?firstBreak+1:firstBreak),p.explorer?firstBreak+1:firstBreak);
