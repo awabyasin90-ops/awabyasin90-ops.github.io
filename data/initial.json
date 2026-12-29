@@ -250,9 +250,9 @@
     },
     {
       "id": "teknosudan-ugv-software-systems",
-      "title": "TeknoSudan — UGV Software",
-      "status": "Design-stage engineering · 2026",
-      "summary": "A competition UGV developed from course evidence: simulation, perception training, ROS 2 interfaces and safety-led decisions.",
+      "title": "TeknoSudan — UGV Software Lead",
+      "status": "TEKNOFEST 2026 · Software Team Lead",
+      "summary": "As TeknoSudan's Software Team Lead for the TEKNOFEST 2026 UGV competition, I led the software design and implementation work: ROS 2 architecture, an 11-stage mission state machine, Gazebo course simulation, YOLOv8 perception, and Jetson–STM32 communication.",
       "tags": [
         "ROS 2",
         "Systems Design",
@@ -262,30 +262,30 @@
       "image": "/static/tekno/evidence/ugv-cad-concept.webp",
       "image_alt": "Perspective CAD render of the proposed tracked TeknoSudan UGV from the final page of the team report",
       "system_showcase": true,
-      "contribution": "Software and systems design",
-      "problem": "An unmanned ground vehicle needs to turn mixed sensor evidence and course requirements into movement requests without allowing mission logic to override safety.",
-      "research": "The team critical-design report and seven-package ROS 2 workspace define proposed interfaces for sign and obstacle perception, localization, mission states, Nav2 goals, telemetry and embedded control. The earlier qualification report records a design iteration.",
-      "design": "I structured the software responsibilities around dedicated perception, navigation, mission, bridge, telemetry and message packages. The project page explores the intended data flow rather than a 3D vehicle model.",
-      "architecture": "Camera and LiDAR observations feed perception and localization. A mission state machine chooses stage behavior; safety supervision and command arbitration take priority before any movement request reaches the STM32 bridge.",
-      "simulation": "The decision lab lets visitors switch between a clear route, blocked route, manual control and an emergency stop. Its outputs are explanatory design scenarios, not recorded robot telemetry.",
-      "results": "The repository contains package structure, message definitions and design notes. Several node entry points and full-system launch files remain stubs, so completed autonomous driving and field validation are not claimed.",
-      "reflection": "The next engineering step is to implement the mission and safety nodes, exercise them with fake publishers, then validate the integrated behavior in Gazebo and on hardware with logged tests.",
+      "contribution": "Software Team Lead · ROS 2 architecture, mission logic and simulation",
+      "problem": "For TEKNOFEST 2026, our TeknoSudan team needed UGV software that could handle 11 competition stages, interpret sensor inputs and keep safety decisions ahead of motion.",
+      "research": "I translated the competition requirements into software responsibilities and ROS 2 interfaces for perception, localization, mission states, Nav2 goals, telemetry and embedded control.",
+      "design": "I led the software team in designing and implementing the ROS 2 system architecture and finite state machine, organizing perception, navigation, mission, safety, bridge, telemetry and message packages.",
+      "architecture": "Camera and LiDAR observations feed perception and localization. The mission state machine selects stage behavior; safety supervision and command arbitration take priority. I designed the UART communication between the NVIDIA Jetson Orin Nano and STM32 for motion control and sensor feedback.",
+      "simulation": "I built a custom Gazebo model of the competition course to simulate the UGV missions. The on-page decision lab illustrates the designed control priorities rather than recorded vehicle telemetry.",
+      "results": "The project records a 5,080-image YOLOv8 dataset and approximately 94% mAP@50 as reported in my LinkedIn project description, alongside the Gazebo course and ROS 2 interfaces. The available workspace snapshot does not verify a complete autonomous field run, so this page does not claim one.",
+      "reflection": "The next step is to verify the integrated stack with repeatable Gazebo and hardware tests, including logged stage transitions and safety behavior.",
       "gallery": [
         {
           "image": "/static/tekno/decision-lab.gif",
           "caption": "Concept study for software decisions; an illustrative simulation, not a recorded UGV run."
         }
       ],
-      "card_line": "Course simulation, trained perception and a safety-led software design.",
+      "card_line": "I led the TEKNOFEST 2026 UGV software team: ROS 2, mission states, Gazebo and computer vision.",
       "hero_caption": "Tracked UGV concept · team design report, final page",
       "story": [
         {
           "label": "SYSTEMS DESIGN",
           "title": "Start with the whole system",
-          "caption": "The team report traces camera and LiDAR inputs through perception, mission, navigation and motor control. The second diagram maps the ROS 2 interfaces between those parts.",
+          "caption": "I led the software architecture, connecting camera and LiDAR inputs to perception, mission decisions, navigation, safety supervision and motor control. The interface diagram shows the ROS 2 message paths.",
           "image": "/static/tekno/evidence/architecture-source.webp",
           "alt": "TeknoSudan software architecture diagram",
-          "credit": "Team design diagram · proposed architecture",
+          "credit": "Software architecture I led · TeknoSudan team design report",
           "points": [
             "Sensor inputs and perception",
             "Mission and safety handoffs",
@@ -301,16 +301,28 @@
         },
         {
           "label": "GAZEBO COURSE",
-          "title": "Build the course before driving it",
-          "caption": "The competition course was modeled in Gazebo before integrated vehicle testing.",
-          "image": "/static/tekno/evidence/gazebo-report.webp",
-          "alt": "Gazebo Sim showing TeknoSudan course model and obstacle entity",
-          "credit": "Original team report · Gazebo course"
+          "title": "Model the competition course in Gazebo",
+          "caption": "I built this custom Gazebo course model for the TEKNOFEST 2026 UGV mission. These rendered views show the track, obstacles and signs from three angles; they are simulation views, not a physical field run.",
+          "image": "/static/tekno/evidence/gazebo-course-01.webp",
+          "alt": "Perspective view of the TeknoSudan Gazebo competition course with barriers, ramps, obstacles and signs",
+          "credit": "Custom Gazebo course model · TEKNOFEST 2026",
+          "additional_images": [
+            {
+              "image": "/static/tekno/evidence/gazebo-course-03.webp",
+              "alt": "Opposite perspective of the TeknoSudan Gazebo competition course",
+              "caption": "Opposite perspective"
+            },
+            {
+              "image": "/static/tekno/evidence/gazebo-course-05.webp",
+              "alt": "Top-down view of the TeknoSudan Gazebo competition course",
+              "caption": "Top-down course layout"
+            }
+          ]
         },
         {
           "label": "PERCEPTION DATA",
           "title": "Make the signs detectable",
-          "caption": "5,080 images, 15 remapped classes and saved augmentation settings. The report also records YOLOv8 training curves.",
+          "caption": "I trained a YOLOv8 model using 5,080 images, 15 remapped classes and augmentation. My LinkedIn project description reports approximately 94% mAP@50; the team report also records the training curves.",
           "image": "/static/tekno/evidence/dataset-version.webp",
           "alt": "TeknoSudan Roboflow version showing 5,080 images, class remapping and augmentations",
           "credit": "Dataset version and training results · original report",
@@ -332,7 +344,8 @@
             }
           ]
         }
-      ]
+      ],
+      "duration": "Mar–Sep 2026"
     }
   ],
   "courses": [

@@ -15,4 +15,4 @@ The public pages should lead with real photographs and recordings, then show the
 11. [x] Use the perspective UGV CAD image from the last page of the original TeknoFest team report as the project hero, as the user requested. Label it as a design-stage concept.
 12. [x] Slow the five-stage TeknoFest software diagram loop and show it with the system architecture evidence.
 
-TeknoFest visuals also include the team's report screenshots of Gazebo, the 5,080-image dataset, YOLOv8 training curves, and sign/target detection tests. Keep the project labeled design-stage; these images do not establish a completed vehicle trial. The two 29 December user photos belong to the graduation build, not the TeknoFest UGV.
+TeknoFest visuals include three owner-supplied Gazebo course renders, the team's 5,080-image dataset record, YOLOv8 training curves, and sign/target detection tests. Credit Awab as TeknoSudan's Software Team Lead for the TEKNOFEST 2026 UGV entry. The images and project description do not establish a completed physical vehicle trial. The two earlier 29 December robot photos belong to the graduation build, not the TeknoFest UGV.

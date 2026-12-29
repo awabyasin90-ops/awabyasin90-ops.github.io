@@ -13,7 +13,7 @@ const scenarios=[
  {name:'Emergency stop',input:'Emergency flag or lost heartbeat',state:'Safety override',command:'Zero movement request',active:[0,2,4,5]}
 ];
 export function mountTeknoShowcase(root){
- root.innerHTML=`<div class="tekno-head"><div><span class="tekno-kicker">Design-stage system study</span><h3>From sensor evidence to a safe command</h3><p>Explore the software architecture specified in the team report and ROS 2 workspace.</p></div><span class="tekno-state">DESIGNED · NOT FIELD-VALIDATED</span></div>
+ root.innerHTML=`<div class="tekno-head"><div><span class="tekno-kicker">Software architecture study</span><h3>From sensor evidence to a safe command</h3><p>Explore the ROS 2 architecture I led for TeknoSudan's UGV.</p></div><span class="tekno-state">FIELD RUN NOT VERIFIED</span></div>
  <div class="tekno-flow" role="group" aria-label="Software architecture stages"></div>
  <div class="tekno-detail" aria-live="polite"><strong></strong><ul></ul><code></code></div>
  <div class="tekno-lab"><div><span class="tekno-kicker">Decision lab</span><h3>Change the input. Follow the priority.</h3><p>These are illustrative decisions from the documented design, not recorded vehicle telemetry.</p><div class="tekno-scenarios" role="group" aria-label="Example software scenarios"></div></div>

@@ -68,6 +68,11 @@ body{line-height:1.58}
 .story-media img{width:100%;height:auto;min-height:0;max-height:none;object-fit:contain;background:var(--soft)}
 .story-media video{width:100%;height:auto;min-height:0;max-height:none;object-fit:contain;background:#11181a}
 .story-media .secondary-image{margin-top:16px}
+.story-beat[data-story-label="gazebo-course"] .story-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.story-beat[data-story-label="gazebo-course"] .story-media>.story-image-link:first-child,.story-beat[data-story-label="gazebo-course"] .story-media>figcaption{grid-column:1/-1}
+.story-beat[data-story-label="gazebo-course"] .story-extra-media{min-width:0}
+.story-beat[data-story-label="gazebo-course"] .story-extra-media .media-label{margin-top:8px}
+@media(max-width:680px){.story-beat[data-story-label="gazebo-course"] .story-media{grid-template-columns:1fr}}
 .story-media .media-label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
 .story-media .story-image-link+.media-label{margin-top:24px}
 .story-media video+.media-label{margin-top:28px}

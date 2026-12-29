@@ -130,7 +130,7 @@ async function renderProject(id){
  const firstBreak=p.explorer?Math.max(4,story.findIndex(beat=>beat.label==='MECANUM DRIVE')):story.length;
  if(p.system_showcase){const section=el('section','case-section system-case');section.id='case-explorer';section.append(el('p','eyebrow','INTERACTIVE DESIGN STUDY'),el('h2','','From sensing to a safe command.'));const mount=el('div','tekno-showcase');section.append(mount);article.append(section);
   if(!document.getElementById('tekno-showcase-style')){const css=el('link');css.id='tekno-showcase-style';css.rel='stylesheet';css.href=asset('/static/tekno/embedded.css?v=3');document.head.append(css)}
-  const {mountTeknoShowcase}=await import('./tekno/explorer.js?v=2');mountTeknoShowcase(mount);
+  const {mountTeknoShowcase}=await import('./tekno/explorer.js?v=3');mountTeknoShowcase(mount);
  }
  if(p.fabrication){appendBeats(story.slice(0,1),0);renderFabrication(p.fabrication);appendBeats(story.slice(1,firstBreak),1)}else appendBeats(story.slice(0,firstBreak),0);
  if(p.model){const section=el('section','case-section');section.append(el('h2','','Explore the assembly'));const mount=el('div','model-mount');section.append(mount);article.append(section);const {modelViewer}=await import('./experiments.js');modelViewer(mount,asset(p.model))}
