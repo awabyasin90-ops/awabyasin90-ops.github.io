@@ -266,8 +266,8 @@
       "problem": "For TEKNOFEST 2026, our TeknoSudan team needed UGV software that could handle 11 competition stages, interpret sensor inputs and keep safety decisions ahead of motion.",
       "research": "I translated the competition requirements into software responsibilities and ROS 2 interfaces for perception, localization, mission states, Nav2 goals, telemetry and embedded control.",
       "design": "I led the software team in designing and implementing the ROS 2 system architecture and finite state machine, organizing perception, navigation, mission, safety, bridge, telemetry and message packages.",
-      "architecture": "Camera and LiDAR observations feed perception and localization. The mission state machine selects stage behavior; safety supervision and command arbitration take priority. I designed the UART communication between the NVIDIA Jetson Orin Nano and STM32 for motion control and sensor feedback.",
-      "simulation": "I built a custom Gazebo model of the competition course to simulate the UGV missions. The on-page decision lab illustrates the designed control priorities rather than recorded vehicle telemetry.",
+      "architecture": "A confirmed numbered sign flags its matching mission stage, from 1 to 11. The finite-state machine selects that stage's planned route and maneuver, while safety supervision and command arbitration retain priority. I also designed UART communication between the NVIDIA Jetson Orin Nano and STM32 for motion control and sensor feedback.",
+      "simulation": "I built a custom Gazebo model of the competition course to simulate the UGV missions. The stage-sign example on this page shows how a recognized stage ID would select a mission state and planned movement; it is an interactive explanation, not recorded vehicle telemetry.",
       "results": "The project records a 5,080-image YOLOv8 dataset and approximately 94% mAP@50 as reported in my LinkedIn project description, alongside the Gazebo course and ROS 2 interfaces. The available workspace snapshot does not verify a complete autonomous field run, so this page does not claim one.",
       "reflection": "The next step is to verify the integrated stack with repeatable Gazebo and hardware tests, including logged stage transitions and safety behavior.",
       "gallery": [
@@ -331,17 +331,22 @@
         },
         {
           "label": "CONTROLLED VISION TEST",
-          "title": "Inspect the sign and target detections",
-          "caption": "Focused stills from the original controlled recording make the speed-sign and target detections easier to inspect. They do not represent a field run.",
-          "alt": "Original controlled recording still: speed-limit sign detected on a handheld screen",
-          "credit": "Original controlled vision recording · selected still frames",
-          "image": "/static/tekno/evidence/sign-detections.webp",
+          "title": "From stage sign to mission state",
+          "caption": "A correctly recognized numbered sign identifies one of the 11 mission stages. Its confirmed stage ID flags the finite-state machine, which selects that stage's planned route and maneuver while safety can still override movement. The report examples show stage 5 and stage 10 correctly labeled; the separate target frame shows target recognition. These are controlled tests, not a complete UGV run.",
+          "alt": "Team report examples with signs 5 and 10 correctly detected as stages 5 and 10, alongside target detections",
+          "credit": "TeknoSudan team report · controlled vision examples",
+          "image": "/static/tekno/evidence/report-detections.webp",
           "additional_images": [
             {
               "image": "/static/tekno/evidence/target-detections.webp",
               "alt": "Original controlled recording still: target detected on a handheld screen",
-              "caption": "Target detection · selected recording still"
+              "caption": "Target detection · controlled recording still"
             }
+          ],
+          "points": [
+            "Confirm the printed sign and detected stage agree: 5 → 5, 10 → 10",
+            "Flag the matching mission state; handle a target within the active stage",
+            "Choose the planned route or maneuver while safety keeps priority"
           ]
         }
       ],
