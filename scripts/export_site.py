@@ -15,6 +15,8 @@ def export(output,base=''):
         shutil.copytree(ROOT/'app/static/graduation',static/'graduation',dirs_exist_ok=True)
     if (ROOT/'app/static/tekno').exists():
         shutil.copytree(ROOT/'app/static/tekno',static/'tekno',dirs_exist_ok=True)
+    if (ROOT/'app/static/insights').exists():
+        shutil.copytree(ROOT/'app/static/insights',static/'insights',dirs_exist_ok=True)
     if (ROOT/'app/static/courses').exists():
         shutil.copytree(ROOT/'app/static/courses',static/'courses',dirs_exist_ok=True)
     if any(p.get('model') for p in content['projects']):
