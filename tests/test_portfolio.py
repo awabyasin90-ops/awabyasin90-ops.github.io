@@ -101,11 +101,13 @@ class PortfolioTests(unittest.TestCase):
                 if statuses==['captured','captured']:break
                 time.sleep(.02)
             self.assertEqual(statuses,['captured','captured'])
-    def test_static_export_excludes_admin_and_handles_base_path(self):
+    def test_static_export_excludes_admin_and_uses_root_path(self):
         from scripts.export_site import export
         with tempfile.TemporaryDirectory() as d:
-            export(d,'/Portfolio');p=Path(d);html=(p/'index.html').read_text()
-            self.assertIn('data-static="true"',html);self.assertIn('/Portfolio/static/app.js',html)
+            export(d);p=Path(d);html=(p/'index.html').read_text()
+            self.assertIn('data-static="true"',html);self.assertIn('data-base=""',html)
+            self.assertIn('src="/static/app.js',html)
+            self.assertNotIn('/Portfolio/',html)
             self.assertFalse((p/'admin.html').exists());self.assertFalse((p/'static/admin.js').exists());self.assertFalse((p/'portfolio.sqlite3').exists())
             projects=json.loads((p/'content.json').read_text())['projects']
             robot=next(item for item in projects if item['id']=='autonomous-industrial-safety-robot')

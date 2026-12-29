@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,json,shutil
 ROOT=Path(__file__).resolve().parents[1]
-def export(output,base='/Portfolio'):
+def export(output,base=''):
     out=Path(output);out.mkdir(parents=True,exist_ok=True)
     source=ROOT/'public/content.json'
     content=json.loads((source if source.exists() else ROOT/'data/initial.json').read_text())
@@ -30,4 +30,4 @@ def export(output,base='/Portfolio'):
     (out/'robots.txt').write_text('User-agent: *\nAllow: /\n')
     print('Static portfolio exported to',out)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--out',default=str(ROOT/'dist'));p.add_argument('--base',default='/Portfolio');a=p.parse_args();export(a.out,a.base.rstrip('/'))
+    p=argparse.ArgumentParser();p.add_argument('--out',default=str(ROOT/'dist'));p.add_argument('--base',default='');a=p.parse_args();export(a.out,a.base.rstrip('/'))

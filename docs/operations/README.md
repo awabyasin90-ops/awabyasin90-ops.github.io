@@ -34,8 +34,10 @@ History restores an earlier draft, leaving the live version unchanged until Publ
 
 ## GitHub Pages
 
-Repository: https://github.com/awabyasin90-ops/Portfolio
-Expected Pages URL: https://awabyasin90-ops.github.io/Portfolio/
+Repository: https://github.com/awabyasin90-ops/awabyasin90-ops.github.io
+Expected Pages URL: https://awabyasin90-ops.github.io/
+
+The previous https://awabyasin90-ops.github.io/Portfolio/ site remains available from the original Portfolio repository. Publish updates from this checkout target the new root site.
 
 In Settings → Pages choose **GitHub Actions**. The workflow builds dependencies, runs tests, exports the site and deploys the artifact. Authentication and repository write access are required to upload the first commit and enable Pages.
 
